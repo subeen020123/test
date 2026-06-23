@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>검색광고마케터 예상문제 60</title>
+  <style>
+    :root {
+      --bg: #f7f8f3;
+      --card: #ffffff;
+      --text: #171717;
+      --muted: #6f6f6f;
+      --line: #e7e7df;
+      --lime: #c9ff3f;
+      --coral: #ff6f61;
+      --black: #111111;
+      --green: #2f7d32;
+      --red: #c62828;
+      --yellow: #fff7cc;
+      --shadow: 0 18px 45px rgba(0,0,0,.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(201,255,63,.34), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(255,111,97,.18), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .title-block h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.05;
+      margin: 0 0 10px;
+      letter-spacing: -0.05em;
+    }
+
+    .title-block p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 220px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: var(--black);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease, background .15s ease;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--black);
+      border: 1px solid var(--line);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: white;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quiz-card, .side-card {
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(231,231,223,.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-card {
+      padding: clamp(20px, 4vw, 34px);
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .progress-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .progress-text {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .bar {
+      height: 9px;
+      background: #efefe8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--lime), var(--coral));
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .q-num {
+      background: var(--black);
+      color: white;
+    }
+
+    .q-type {
+      background: var(--lime);
+      color: var(--black);
+      border: none;
+    }
+
+    .question {
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+      margin: 0 0 24px;
+      font-weight: 900;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-weight: 800;
+      line-height: 1.45;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .option:hover {
+      background: #fbfbf5;
+    }
+
+    .option.selected {
+      border-color: var(--black);
+      box-shadow: inset 0 0 0 2px var(--black);
+    }
+
+    .option.correct {
+      border-color: rgba(47,125,50,.5);
+      background: #eaf7ec;
+      color: var(--green);
+    }
+
+    .option.wrong {
+      border-color: rgba(198,40,40,.45);
+      background: #fff0ef;
+      color: var(--red);
+    }
+
+    .option-num {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f1f1ea;
+      font-size: 12px;
+    }
+
+    .short-area {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: 16px;
+      font: inherit;
+      line-height: 1.55;
+      outline: none;
+      background: #fff;
+    }
+
+    textarea:focus {
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px rgba(0,0,0,.08);
+    }
+
+    .result-box {
+      display: none;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 10px 0 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      line-height: 1.65;
+    }
+
+    .result-box.show { display: block; }
+    .result-box.correct-box {
+      background: #effaf1;
+      border-color: rgba(47,125,50,.25);
+    }
+    .result-box.wrong-box {
+      background: #fff4f3;
+      border-color: rgba(198,40,40,.25);
+    }
+    .result-box.answer-box {
+      background: var(--yellow);
+      border-color: #f1df82;
+    }
+
+    .result-title {
+      margin: 0 0 8px;
+      font-weight: 900;
+    }
+
+    .answer-line {
+      margin: 8px 0 0;
+      font-weight: 900;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .side-card {
+      padding: 18px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .score-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .score-item b {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .score-item span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .jump {
+      border-radius: 12px;
+      padding: 9px 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .jump.current {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+
+    .jump.done {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--black);
+    }
+
+    .jump.wrong-dot {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    .side-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .side-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 220px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .review-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .review-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--black);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      box-shadow: var(--shadow);
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      header, .layout {
+        display: block;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+        margin-top: 16px;
+      }
+
+      .side-card {
+        position: static;
+        margin-top: 18px;
+      }
+
+      .quiz-card {
+        min-height: 560px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app { padding: 18px 12px 40px; }
+      button { width: auto; padding: 11px 13px; }
+      .actions button, .nav button { flex: 1; }
+      .jump-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-block">
+        <h1>검색광고마케터<br/>예상문제 60</h1>
+        <p>한 문제씩 풀고, 오답은 바로 풀이를 확인할 수 있는 연습 페이지입니다.<br/>객관식 40문항 + 단답형 20문항</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" id="wrongOnlyBtn">오답만 보기</button>
+        <button class="btn-secondary" id="allBtn">전체 보기</button>
+        <button class="btn-coral" id="resetBtn">초기화</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="quiz-card">
+        <div class="progress-wrap">
+          <div class="progress-text" id="progressText">1 / 60</div>
+          <div class="pill" id="modePill">전체 모드</div>
+        </div>
+        <div class="bar"><span id="progressBar"></span></div>
+
+        <div class="q-meta">
+          <span class="pill q-num" id="qNum">Q1</span>
+          <span class="pill q-type" id="qType">객관식</span>
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div id="optionBox" class="options"></div>
+
+        <div id="shortBox" class="short-area" style="display:none;">
+          <textarea id="shortInput" placeholder="여기에 답안을 작성해보세요. 단답형은 정답 확인 후 스스로 채점할 수 있어요."></textarea>
+        </div>
+
+        <div id="resultBox" class="result-box"></div>
+
+        <div class="actions" id="mainActions">
+          <button id="checkBtn">정답 확인</button>
+          <button class="btn-secondary" id="showAnswerBtn">정답 보기</button>
+          <button class="btn-secondary" id="markWrongBtn">오답 표시</button>
+        </div>
+
+        <div class="actions" id="selfGradeActions" style="display:none;">
+          <button class="btn-lime" id="selfCorrectBtn">맞았어요</button>
+          <button class="btn-coral" id="selfWrongBtn">틀렸어요</button>
+        </div>
+
+        <div class="nav">
+          <div class="nav-left">
+            <button class="btn-secondary" id="prevBtn">← 이전</button>
+            <button class="btn-secondary" id="nextBtn">다음 →</button>
+          </div>
+          <div class="nav-right">
+            <button class="btn-lime" id="randomBtn">랜덤 문제</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-card">
+        <h2>학습 현황</h2>
+        <p>번호를 누르면 해당 문제로 바로 이동합니다. 빨간 번호는 오답 표시된 문제예요.</p>
+        <div class="score">
+          <div class="score-item">
+            <b id="solvedCount">0</b>
+            <span>푼 문제</span>
+          </div>
+          <div class="score-item">
+            <b id="wrongCount">0</b>
+            <span>오답</span>
+          </div>
+        </div>
+        <button class="btn-secondary" id="reviewWrongBtn" style="width:100%;">오답 첫 문제로 이동</button>
+        <div class="jump-grid" id="jumpGrid"></div>
+
+        <div style="height:18px;"></div>
+        <h2>오답 노트</h2>
+        <p>오답으로 표시한 문제가 여기에 모입니다.</p>
+        <div class="review-list" id="reviewList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const questions = [{"type": "mcq", "question": "온라인 비즈니스의 개념으로 가장 적절한 것은?", "options": ["오프라인 매장에서만 상품을 판매하는 활동", "인터넷을 이용해 상품과 서비스를 제공하고 거래 및 가치를 창출하는 활동", "기업 내부 회계 시스템을 관리하는 활동", "고객 불만을 전화로만 처리하는 활동"], "answer": 1, "explanation": "온라인 비즈니스는 인터넷을 이용해 상품·서비스를 제공하고, 거래 행위와 가치를 창출하는 활동이다."}, {"type": "mcq", "question": "온라인 비즈니스 모델의 성공요인으로 보기 어려운 것은?", "options": ["차별화된 콘텐츠", "지속적인 수익 창출", "고객 관점 및 고객 경험", "무조건적인 저가 판매"], "answer": 3, "explanation": "온라인 비즈니스의 성공요인은 차별화된 콘텐츠, 지속적 수익 창출, 특허, 기회 선점, 고객 관점 및 고객 경험 등이다. 무조건적인 저가 판매는 핵심 성공요인으로 보기 어렵다."}, {"type": "mcq", "question": "온라인 포털의 발전 과정으로 적절한 것은?", "options": ["Commerce → Search → Community → Communication", "Search → Communication → Community → Contents & Commerce", "Community → Search → Commerce → Communication", "Contents → Search → Communication → Community"], "answer": 1, "explanation": "온라인 포털은 검색에서 출발해 커뮤니케이션, 커뮤니티, 콘텐츠 및 커머스 기능으로 확장되었다."}, {"type": "mcq", "question": "검색엔진 유형 중 주제별로 분류된 메뉴를 따라 정보를 찾는 방식은?", "options": ["디렉토리 검색", "주제어 검색", "통합 검색", "인덱스 검색"], "answer": 0, "explanation": "디렉토리 검색은 주제별·계층별로 분류된 메뉴를 따라 정보를 찾아가는 방식이다."}, {"type": "mcq", "question": "검색로봇이 인터넷의 새로운 정보를 수집해 데이터베이스에 저장하는 방식은?", "options": ["디렉토리 검색", "인덱스 검색", "메시지 검색", "커뮤니티 검색"], "answer": 1, "explanation": "인덱스 검색은 검색로봇이 웹의 정보를 수집해 인덱스 데이터베이스에 저장한 뒤 검색 결과로 제공하는 방식이다."}, {"type": "mcq", "question": "소셜 미디어의 일반적 특성으로 보기 어려운 것은?", "options": ["참여", "공개", "대화", "완전한 일방향성"], "answer": 3, "explanation": "소셜 미디어는 참여, 공개, 대화, 커뮤니티, 연결의 성격이 강하다. 일방향성이 아니라 쌍방향성이 핵심이다."}, {"type": "mcq", "question": "소셜 미디어 커뮤니케이션의 특징 중 시간 제약이 적다는 의미는?", "options": ["상호작용성", "비동시성", "탈대중성", "능동성"], "answer": 1, "explanation": "비동시성은 같은 시간에 접속하지 않아도 정보를 공유하고 소통할 수 있어 시간 제약이 적다는 의미이다."}, {"type": "mcq", "question": "온라인 커머스 시장 트렌드로 적절한 조합은?", "options": ["유료 멤버십 전략, 옴니채널 전략", "전화판매 전략, 방문판매 전략", "재고 축소 전략, 생산 자동화 전략", "수직통합 전략, 원가우위 전략"], "answer": 0, "explanation": "온라인 커머스의 주요 트렌드로 유료 멤버십을 통한 락인 전략과 온라인·오프라인을 통합한 옴니채널 전략이 언급된다."}, {"type": "mcq", "question": "기업이 소비자를 대상으로 전자상거래를 하는 유형은?", "options": ["B2B", "B2C", "C2C", "B2G"], "answer": 1, "explanation": "B2C는 Business to Customer의 약자로 기업과 소비자 사이의 전자상거래를 의미한다."}, {"type": "mcq", "question": "소비자와 소비자 간 거래를 의미하는 것은?", "options": ["B2B", "B2C", "C2C", "B2G"], "answer": 2, "explanation": "C2C는 Customer to Customer의 약자로 소비자와 소비자 사이의 거래를 의미한다. 인터넷 경매가 대표적이다."}, {"type": "mcq", "question": "디지털 마케팅이 전통적 마케팅과 구별되는 특징으로 적절하지 않은 것은?", "options": ["데이터 중심", "세분화된 타기팅", "쌍방향 커뮤니케이션", "성과 측정 불가능"], "answer": 3, "explanation": "디지털 마케팅은 데이터 기반 성과 측정과 타기팅이 가능하다는 점이 특징이다. 성과 측정이 불가능하다는 설명은 틀렸다."}, {"type": "mcq", "question": "기업이 직접 보유한 홈페이지, 블로그 등은 어떤 미디어에 해당하는가?", "options": ["Paid Media", "Owned Media", "Earned Media", "Mass Media"], "answer": 1, "explanation": "Owned Media는 기업이 직접 보유하고 관리하는 미디어로 홈페이지, 블로그, 자사 SNS 등이 포함된다."}, {"type": "mcq", "question": "소비자 후기, 커뮤니티 게시물처럼 제3자에 의해 형성되는 미디어는?", "options": ["Paid Media", "Owned Media", "Earned Media", "Direct Media"], "answer": 2, "explanation": "Earned Media는 소비자 후기, 공유, 커뮤니티 언급 등 제3자에 의해 형성되어 신뢰와 평판을 얻는 미디어이다."}, {"type": "mcq", "question": "소비자가 직접 검색하거나 광고 수신을 허용해 정보를 받아들이는 디지털 마케팅 방식은?", "options": ["Push 마케팅", "Pull 마케팅", "스팸 마케팅", "무차별 마케팅"], "answer": 1, "explanation": "Pull 마케팅은 소비자가 직접 정보를 검색하거나 수신을 허용해 자발적으로 광고·정보를 받아들이는 방식이다."}, {"type": "mcq", "question": "수신자의 동의 없이 이메일이나 문자 광고를 보내는 방식은?", "options": ["Pull 디지털 마케팅", "Push 디지털 마케팅", "Owned Media", "Earned Media"], "answer": 1, "explanation": "Push 마케팅은 판매자가 광고 메시지를 이용자에게 밀어 넣는 방식이다. 수신 동의 없는 이메일·문자 광고는 스팸으로 인식될 수 있다."}, {"type": "mcq", "question": "마케팅 전략 과정의 흐름으로 가장 적절한 것은?", "options": ["광고 집행 → 예산 소진 → 결과 무시", "환경 분석 → 기회와 위협 파악 → 강점과 약점 파악 → 경쟁우위 확보", "가격 설정 → 생산 → 회계 처리 → 종료", "제품 폐기 → 시장 조사 → 고객 이탈"], "answer": 1, "explanation": "마케팅 전략은 환경 분석을 통해 기회·위협, 강점·약점을 파악하고 차별화 및 경쟁우위를 확보하는 과정이다."}, {"type": "mcq", "question": "고객의 나이, 성별, 소득, 직업 등을 기준으로 시장을 나누는 것은?", "options": ["지리적 세분화", "인구통계적 세분화", "심리 행태적 세분화", "행동적 세분화"], "answer": 1, "explanation": "나이, 성별, 소득, 직업, 가족 수 등은 인구통계적 변수에 해당한다."}, {"type": "mcq", "question": "마케팅 4P에 해당하지 않는 것은?", "options": ["Product", "Price", "Place", "People Value"], "answer": 3, "explanation": "마케팅 4P는 Product, Price, Place, Promotion이다."}, {"type": "mcq", "question": "마케팅 4C에 해당하는 것은?", "options": ["Customer Value", "Product", "Place", "Promotion"], "answer": 0, "explanation": "마케팅 4C는 Customer Value, Convenience, Communication, Cost to Consumer이다."}, {"type": "mcq", "question": "소비자가 마케팅 메시지를 다른 소비자에게 퍼뜨리게 하는 마케팅은?", "options": ["바이럴 마케팅", "코즈 마케팅", "가격 마케팅", "생산 마케팅"], "answer": 0, "explanation": "바이럴 마케팅은 소비자가 마케팅 메시지를 다른 소비자에게 확산하도록 유도하는 방식이다."}, {"type": "mcq", "question": "기업의 사회적 책임과 마케팅을 결합해 공유가치를 창출하는 방식은?", "options": ["버즈 마케팅", "코즈 마케팅", "검색광고", "인덱스 마케팅"], "answer": 1, "explanation": "코즈 마케팅은 기업의 사회적 책임과 마케팅을 결합해 공유가치 창출을 추구하는 방식이다."}, {"type": "mcq", "question": "브랜디드 콘텐츠의 특징으로 적절한 것은?", "options": ["제품명을 무조건 반복 노출한다.", "문화적 요소와 브랜드 메시지를 결합한다.", "소비자의 자발적 공유와 무관하다.", "오직 가격 할인만을 강조한다."], "answer": 1, "explanation": "브랜디드 콘텐츠는 문화적 요소와 브랜드 광고를 결합해 공감과 흥미를 유도하고 자발적 공유를 목표로 한다."}, {"type": "mcq", "question": "검색광고의 다른 명칭으로 보기 어려운 것은?", "options": ["키워드 광고", "SEM", "Paid Search", "Display Only Advertising"], "answer": 3, "explanation": "검색광고는 키워드 광고, SEM, SA, Paid Search 등으로 불린다. Display Only Advertising은 검색광고의 일반적 명칭이 아니다."}, {"type": "mcq", "question": "검색광고의 장점으로 보기 어려운 것은?", "options": ["정확한 타기팅 가능", "효과 즉시 확인 가능", "CPC 방식 운영 가능", "초기 브랜드 인지도 형성에 항상 가장 적합"], "answer": 3, "explanation": "검색광고는 수요가 있는 사용자를 대상으로 효율적으로 노출할 수 있지만, 초기 브랜드 인지도 형성에는 디스플레이·영상 광고가 더 적합한 경우가 많다."}, {"type": "mcq", "question": "검색광고의 단점으로 적절한 것은?", "options": ["관리 리소스가 많이 든다.", "광고 효과를 전혀 측정할 수 없다.", "클릭당 과금이 불가능하다.", "키워드별 성과 확인이 불가능하다."], "answer": 0, "explanation": "검색광고는 키워드, 입찰가, 소재, 랜딩페이지 등을 지속적으로 관리해야 하므로 운영 리소스가 많이 필요하다."}, {"type": "mcq", "question": "CTR의 계산식으로 올바른 것은?", "options": ["클릭 수 / 노출 수 × 100", "전환 수 / 클릭 수 × 100", "광고비 / 클릭 수", "매출 / 광고비 × 100"], "answer": 0, "explanation": "CTR은 Click Through Rate, 즉 클릭률이다. 광고가 노출된 횟수 대비 클릭된 비율을 의미한다."}, {"type": "mcq", "question": "CVR의 계산식으로 올바른 것은?", "options": ["클릭 수 / 노출 수 × 100", "전환 수 / 클릭 수 × 100", "광고비 / 노출 수", "순이익 / 투자비용 × 100"], "answer": 1, "explanation": "CVR은 Conversion Rate, 즉 전환율이다. 광고 클릭 대비 전환이 발생한 비율을 의미한다."}, {"type": "mcq", "question": "ROAS의 의미로 가장 적절한 것은?", "options": ["클릭당 비용", "광고비 대비 매출액", "전환당 비용", "페이지 체류시간"], "answer": 1, "explanation": "ROAS는 Return On Ad Spend 또는 Return On Advertising Spend로, 광고비 대비 매출액을 의미한다."}, {"type": "mcq", "question": "CPC의 계산식으로 올바른 것은?", "options": ["광고비 / 클릭 수", "광고비 / 전환 수", "클릭 수 / 노출 수", "매출 / 광고비"], "answer": 0, "explanation": "CPC는 Cost Per Click, 즉 클릭 1회당 비용이다. 광고비를 클릭 수로 나누어 계산한다."}, {"type": "mcq", "question": "CPA의 의미로 가장 적절한 것은?", "options": ["노출당 비용", "클릭당 비용", "전환당 비용", "구매당 매출"], "answer": 2, "explanation": "CPA는 Cost Per Action으로, 전환 1건을 얻기 위해 든 비용을 의미한다."}, {"type": "mcq", "question": "검색광고에서 T&D가 의미하는 것은?", "options": ["제목과 설명문구", "타기팅과 디바이스", "테스트와 데이터", "시간과 날짜"], "answer": 0, "explanation": "T&D는 Title & Description의 약자로, 검색광고에 노출되는 제목과 설명문구를 의미한다."}, {"type": "mcq", "question": "광고 클릭 후 도달하는 페이지의 URL을 의미하는 것은?", "options": ["표시 URL", "연결 URL", "브랜드 URL", "계정 URL"], "answer": 1, "explanation": "연결 URL은 광고를 클릭했을 때 실제로 이동하는 랜딩페이지의 URL이다. 표시 URL은 광고에 보이는 대표 URL이다."}, {"type": "mcq", "question": "검색광고에서 대표 키워드의 특징으로 가장 적절한 것은?", "options": ["검색량이 적고 경쟁이 약하다.", "검색량이 많고 경쟁이 치열한 경우가 많다.", "반드시 지역명이 포함된다.", "광고비가 항상 낮다."], "answer": 1, "explanation": "대표 키워드는 업종을 대표하는 키워드이므로 검색량과 노출 기회가 많지만 경쟁과 클릭당 비용이 높은 경우가 많다."}, {"type": "mcq", "question": "세부 키워드의 특징으로 적절한 것은?", "options": ["대표 키워드보다 검색량이 많고 비용이 항상 높다.", "수식어나 지역명 등을 포함해 더 구체적인 검색 의도를 반영한다.", "검색광고에서 사용할 수 없다.", "브랜드 검색에서만 사용된다."], "answer": 1, "explanation": "세부 키워드는 지역명, 조건, 용도 등 구체적 수식어가 포함되어 타깃 의도가 뚜렷하고 비용 효율이 좋은 경우가 있다."}, {"type": "mcq", "question": "네이버 검색광고의 일반적인 구조로 가장 적절한 것은?", "options": ["계정 → 소재 → 캠페인 → 키워드", "캠페인 → 광고그룹 → 키워드와 소재", "키워드 → 캠페인 → 광고그룹", "광고소재 → 비즈채널 → 캠페인"], "answer": 1, "explanation": "네이버 검색광고는 일반적으로 캠페인 아래 광고그룹이 있고, 광고그룹 안에서 키워드와 소재를 관리한다."}, {"type": "mcq", "question": "카카오 키워드광고에서 전환추적을 위해 활용되는 도구는?", "options": ["픽셀 & SDK", "네이버 예약", "검색로봇", "브랜드 리프트"], "answer": 0, "explanation": "카카오 픽셀 & SDK는 회원가입, 구매 등 전환을 추적하고 잠재고객을 파악하는 데 활용된다."}, {"type": "mcq", "question": "구글 검색광고의 품질평가점수를 구성하는 요소로 적절하지 않은 것은?", "options": ["예상 클릭률", "광고 관련성", "방문 페이지 만족도", "광고주의 사무실 위치"], "answer": 3, "explanation": "구글 품질평가점수는 예상 클릭률, 광고 관련성, 방문 페이지 만족도 등을 바탕으로 산정된다."}, {"type": "mcq", "question": "네이버 품질지수에 대한 설명으로 옳은 것은?", "options": ["광고 품질을 7단계 막대 형태로 표시한다.", "품질지수는 광고 순위와 무관하다.", "품질지수는 한 번 정해지면 변하지 않는다.", "품질지수는 광고비를 높이면 항상 최고점이 된다."], "answer": 0, "explanation": "네이버 품질지수는 7단계 막대 형태로 표시되며, 광고비와 노출 순위에 영향을 줄 수 있다."}, {"type": "mcq", "question": "무효클릭에 대한 설명으로 가장 적절한 것은?", "options": ["광고 목적에 맞지 않는 의도치 않은 클릭이나 비정상 클릭을 의미한다.", "모든 클릭은 무조건 유효 클릭이다.", "무효클릭은 광고 성과를 높이는 클릭이다.", "무효클릭은 광고비와 무관하다."], "answer": 0, "explanation": "무효클릭은 사용자의 의도와 무관하거나 비정상적인 방식으로 발생한 클릭을 의미하며, 매체별로 모니터링과 필터링이 이루어진다."}, {"type": "mcq", "question": "랜딩페이지 최적화 요소로 보기 어려운 것은?", "options": ["검색 키워드와 관련된 내용 포함", "명확한 CTA 제공", "상품 장점의 근거 제시", "광고와 무관한 정보만 배치"], "answer": 3, "explanation": "랜딩페이지는 광고 키워드와 관련성이 높아야 하며, 명확한 CTA와 상품·서비스 장점에 대한 근거가 포함되어야 한다."}, {"type": "short", "question": "온라인 비즈니스란 무엇인가?", "answerText": "인터넷을 이용해 상품과 서비스를 제공하고, 관련 거래 행위와 가치를 창출하는 비즈니스 활동.", "explanation": "핵심 키워드는 인터넷, 상품·서비스 제공, 거래, 가치 창출이다."}, {"type": "short", "question": "Paid Media의 예시를 2가지 쓰시오.", "answerText": "배너광고, 네이티브 광고.", "explanation": "Paid Media는 돈을 지불하고 사용하는 미디어이다. 배너광고, 네이티브 광고, 검색광고 등이 예시가 될 수 있다."}, {"type": "short", "question": "Owned Media의 예시를 2가지 쓰시오.", "answerText": "자사 홈페이지, 자사 블로그.", "explanation": "Owned Media는 기업이 직접 보유한 채널이다. 홈페이지, 블로그, 자사 앱, 자사 SNS 등이 포함된다."}, {"type": "short", "question": "Earned Media의 예시를 2가지 쓰시오.", "answerText": "고객 후기, 커뮤니티 게시물.", "explanation": "Earned Media는 소비자나 제3자가 만든 평판·언급이다. 후기, 리뷰, 공유, 커뮤니티 게시물 등이 해당한다."}, {"type": "short", "question": "Pull 디지털 마케팅의 의미를 쓰시오.", "answerText": "소비자가 직접 검색하거나 광고 수신을 허용해 자발적으로 정보를 받아들이는 마케팅 방식.", "explanation": "Pull은 소비자가 스스로 끌어오는 방식이다. 검색, 구독, 수신 허용이 핵심이다."}, {"type": "short", "question": "Push 디지털 마케팅의 의미를 쓰시오.", "answerText": "판매자가 수신자의 동의 없이 또는 일방적으로 광고 메시지를 전달하는 방식.", "explanation": "Push는 광고 메시지를 소비자에게 밀어 넣는 방식이다. 무분별한 경우 스팸으로 인식될 수 있다."}, {"type": "short", "question": "CTR의 공식과 의미를 쓰시오.", "answerText": "CTR = 클릭 수 / 노출 수 × 100. 광고 노출 대비 클릭이 발생한 비율.", "explanation": "CTR은 클릭률이다. 노출된 광고가 얼마나 클릭을 유도했는지 판단한다."}, {"type": "short", "question": "CVR의 공식과 의미를 쓰시오.", "answerText": "CVR = 전환 수 / 클릭 수 × 100. 광고 클릭 대비 전환이 발생한 비율.", "explanation": "CVR은 전환율이다. 클릭 이후 실제 구매·상담·가입 등 전환으로 이어진 비율을 의미한다."}, {"type": "short", "question": "ROAS의 공식과 의미를 쓰시오.", "answerText": "ROAS = 광고를 통한 매출 / 광고비 × 100. 광고비 대비 매출액 비율.", "explanation": "ROAS는 광고비 대비 매출 효율을 보는 지표이다. 높을수록 광고비 대비 매출이 크다."}, {"type": "short", "question": "CPC의 공식과 의미를 쓰시오.", "answerText": "CPC = 광고비 / 클릭 수. 클릭 1회당 발생한 광고비.", "explanation": "CPC는 클릭당 비용이다. 낮을수록 같은 예산으로 더 많은 유입을 얻을 수 있다."}, {"type": "short", "question": "CPA의 공식과 의미를 쓰시오.", "answerText": "CPA = 광고비 / 전환 수. 전환 1건당 발생한 광고비.", "explanation": "CPA는 전환당 비용이다. 구매, 상담, 가입 등 설정한 액션 1건을 얻는 데 든 비용이다."}, {"type": "short", "question": "노출 수 20,000회, 클릭 수 800회일 때 CTR을 구하시오.", "answerText": "800 / 20,000 × 100 = 4%.", "explanation": "CTR = 클릭 수 ÷ 노출 수 × 100이므로 800 ÷ 20,000 × 100 = 4%이다."}, {"type": "short", "question": "클릭 수 1,200회, 전환 수 60회일 때 CVR을 구하시오.", "answerText": "60 / 1,200 × 100 = 5%.", "explanation": "CVR = 전환 수 ÷ 클릭 수 × 100이므로 60 ÷ 1,200 × 100 = 5%이다."}, {"type": "short", "question": "광고비 1,000,000원, 클릭 수 2,000회일 때 CPC를 구하시오.", "answerText": "1,000,000 / 2,000 = 500원.", "explanation": "CPC = 광고비 ÷ 클릭 수이므로 1,000,000원 ÷ 2,000회 = 500원이다."}, {"type": "short", "question": "광고비 2,000,000원, 매출 8,000,000원일 때 ROAS를 구하시오.", "answerText": "8,000,000 / 2,000,000 × 100 = 400%.", "explanation": "ROAS = 매출 ÷ 광고비 × 100이므로 8,000,000 ÷ 2,000,000 × 100 = 400%이다."}, {"type": "short", "question": "광고비 3,000,000원, 전환 수 150건일 때 CPA를 구하시오.", "answerText": "3,000,000 / 150 = 20,000원.", "explanation": "CPA = 광고비 ÷ 전환 수이므로 3,000,000원 ÷ 150건 = 20,000원이다."}, {"type": "short", "question": "검색광고에서 T&D가 의미하는 것을 쓰시오.", "answerText": "Title & Description, 즉 광고 제목과 설명문구.", "explanation": "T&D는 검색 결과에 노출되는 광고 제목과 설명문구를 의미한다."}, {"type": "short", "question": "직접전환과 간접전환의 차이를 쓰시오.", "answerText": "직접전환은 광고 클릭 후 짧은 시간 내 마지막 클릭으로 발생한 전환이고, 간접전환은 광고 클릭 후 일정 시간이 지난 뒤 전환추적 기간 내 발생한 전환이다.", "explanation": "직접전환은 클릭 직후 전환에 가깝고, 간접전환은 광고 클릭 이후 시간이 지난 뒤 전환추적 기간 내 발생한 전환으로 이해하면 된다."}, {"type": "short", "question": "품질지수를 높이기 위해 고려해야 할 요소를 3가지 쓰시오.", "answerText": "클릭률, 키워드와 광고소재의 관련성, 키워드와 랜딩페이지의 관련성.", "explanation": "품질지수는 광고 품질을 나타내며, 클릭률·광고 관련성·랜딩페이지 관련성/만족도 등이 중요하다."}, {"type": "short", "question": "랜딩페이지 최적화 시 확인해야 할 요소를 3가지 쓰시오.", "answerText": "검색 키워드와의 관련성, 명확한 행동 유도 버튼, 상품 또는 서비스 장점에 대한 근거.", "explanation": "랜딩페이지는 광고와 관련성이 높아야 하며, 사용자가 무엇을 해야 하는지 명확히 안내하고 구매·전환을 설득할 근거를 제공해야 한다."}];
+    const STORAGE_KEY = "search-ad-marketer-quiz-v1";
+
+    let state = {
+      current: 0,
+      filter: "all",
+      answers: {},
+      shortTexts: {},
+      selected: {}
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1400);
+    }
+
+    function visibleIndexes() {
+      if (state.filter === "wrong") {
+        const wrong = Object.entries(state.answers)
+          .filter(([_, v]) => v.status === "wrong")
+          .map(([k]) => Number(k))
+          .sort((a, b) => a - b);
+        return wrong.length ? wrong : [state.current];
+      }
+      return questions.map((_, i) => i);
+    }
+
+    function currentVisiblePosition() {
+      const vis = visibleIndexes();
+      const pos = vis.indexOf(state.current);
+      return pos === -1 ? 0 : pos;
+    }
+
+    function moveTo(index) {
+      state.current = Math.max(0, Math.min(questions.length - 1, index));
+      saveState();
+      render();
+    }
+
+    function render() {
+      const q = questions[state.current];
+      const answered = state.answers[state.current];
+
+      $("progressText").textContent = `${state.current + 1} / ${questions.length}`;
+      $("progressBar").style.width = `${((state.current + 1) / questions.length) * 100}%`;
+      $("modePill").textContent = state.filter === "wrong" ? "오답 모드" : "전체 모드";
+      $("qNum").textContent = `Q${state.current + 1}`;
+      $("qType").textContent = q.type === "mcq" ? "객관식" : "단답형";
+      $("questionText").textContent = q.question;
+
+      $("resultBox").className = "result-box";
+      $("resultBox").innerHTML = "";
+      $("selfGradeActions").style.display = "none";
+
+      if (q.type === "mcq") {
+        $("optionBox").style.display = "grid";
+        $("shortBox").style.display = "none";
+        $("showAnswerBtn").style.display = "inline-block";
+        $("checkBtn").textContent = "정답 확인";
+        renderOptions(q, answered);
+      } else {
+        $("optionBox").style.display = "none";
+        $("shortBox").style.display = "grid";
+        $("shortInput").value = state.shortTexts[state.current] || "";
+        $("showAnswerBtn").style.display = "inline-block";
+        $("checkBtn").textContent = "정답 확인";
+        if (answered) {
+          showShortResult(answered.status);
+        }
+      }
+
+      if (q.type === "mcq" && answered) showMcqResult(answered.status, answered.selected);
+
+      renderSide();
+      updateNavButtons();
+    }
+
+    function renderOptions(q, answered) {
+      const box = $("optionBox");
+      box.innerHTML = "";
+      q.options.forEach((option, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.type = "button";
+        btn.innerHTML = `<span class="option-num">${i + 1}</span><span>${escapeHtml(option)}</span>`;
+        if (state.selected[state.current] === i) btn.classList.add("selected");
+
+        if (answered) {
+          if (i === q.answer) btn.classList.add("correct");
+          if (answered.selected === i && answered.status === "wrong") btn.classList.add("wrong");
+        }
+
+        btn.addEventListener("click", () => {
+          state.selected[state.current] = i;
+          saveState();
+          render();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showMcqResult(status, selected) {
+      const q = questions[state.current];
+      const box = $("resultBox");
+      const correctText = q.options[q.answer];
+
+      if (status === "correct") {
+        box.className = "result-box show correct-box";
+        box.innerHTML = `
+          <p class="result-title">정답입니다.</p>
+          <div>${escapeHtml(q.explanation)}</div>
+        `;
+      } else {
+        const selectedText = typeof selected === "number" ? q.options[selected] : "선택 없음";
+        box.className = "result-box show wrong-box";
+        box.innerHTML = `
+          <p class="result-title">오답입니다. 풀이를 확인해보세요.</p>
+          <div><b>내 선택:</b> ${escapeHtml(selectedText)}</div>
+          <div class="answer-line">정답: ${q.answer + 1}. ${escapeHtml(correctText)}</div>
+          <div style="margin-top:8px;">${escapeHtml(q.explanation)}</div>
+        `;
+      }
+    }
+
+    function showShortResult(status = "answer") {
+      const q = questions[state.current];
+      const box = $("resultBox");
+      box.className = `result-box show ${status === "wrong" ? "wrong-box" : status === "correct" ? "correct-box" : "answer-box"}`;
+      box.innerHTML = `
+        <p class="result-title">${status === "wrong" ? "오답 풀이" : status === "correct" ? "정답 처리 완료" : "정답 확인"}</p>
+        <div class="answer-line">모범답안: ${escapeHtml(q.answerText)}</div>
+        <div style="margin-top:8px;">${escapeHtml(q.explanation)}</div>
+      `;
+      $("selfGradeActions").style.display = "flex";
+    }
+
+    function checkAnswer() {
+      const q = questions[state.current];
+
+      if (q.type === "mcq") {
+        const selected = state.selected[state.current];
+        if (typeof selected !== "number") {
+          toast("보기를 먼저 선택해줘!");
+          return;
+        }
+        const status = selected === q.answer ? "correct" : "wrong";
+        state.answers[state.current] = { status, selected, at: Date.now() };
+        saveState();
+        render();
+      } else {
+        state.shortTexts[state.current] = $("shortInput").value;
+        if (!$("shortInput").value.trim()) {
+          toast("답안을 먼저 적어보면 더 좋아!");
+        }
+        if (!state.answers[state.current]) {
+          state.answers[state.current] = { status: "seen", at: Date.now() };
+        }
+        saveState();
+        showShortResult("answer");
+        renderSide();
+      }
+    }
+
+    function showAnswer() {
+      const q = questions[state.current];
+
+      if (q.type === "mcq") {
+        state.answers[state.current] = {
+          status: state.selected[state.current] === q.answer ? "correct" : "wrong",
+          selected: typeof state.selected[state.current] === "number" ? state.selected[state.current] : null,
+          at: Date.now()
+        };
+        saveState();
+        render();
+      } else {
+        state.shortTexts[state.current] = $("shortInput").value;
+        state.answers[state.current] = state.answers[state.current] || { status: "seen", at: Date.now() };
+        saveState();
+        showShortResult("answer");
+        renderSide();
+      }
+    }
+
+    function mark(status) {
+      const q = questions[state.current];
+      if (q.type === "mcq") {
+        state.answers[state.current] = {
+          status,
+          selected: typeof state.selected[state.current] === "number" ? state.selected[state.current] : null,
+          at: Date.now()
+        };
+      } else {
+        state.shortTexts[state.current] = $("shortInput").value;
+        state.answers[state.current] = { status, at: Date.now() };
+      }
+      saveState();
+      render();
+      toast(status === "correct" ? "정답 처리했어!" : "오답 노트에 추가했어!");
+    }
+
+    function renderSide() {
+      const solved = Object.values(state.answers).filter(v => ["correct", "wrong", "seen"].includes(v.status)).length;
+      const wrong = Object.values(state.answers).filter(v => v.status === "wrong").length;
+      $("solvedCount").textContent = solved;
+      $("wrongCount").textContent = wrong;
+
+      const grid = $("jumpGrid");
+      grid.innerHTML = "";
+      questions.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "jump";
+        b.textContent = i + 1;
+        if (i === state.current) b.classList.add("current");
+        else if (state.answers[i]?.status === "wrong") b.classList.add("wrong-dot");
+        else if (state.answers[i]) b.classList.add("done");
+        b.addEventListener("click", () => moveTo(i));
+        grid.appendChild(b);
+      });
+
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const wrongIndexes = Object.entries(state.answers)
+        .filter(([_, v]) => v.status === "wrong")
+        .map(([k]) => Number(k))
+        .sort((a,b) => a-b);
+
+      if (!wrongIndexes.length) {
+        list.innerHTML = `<p style="font-size:13px;color:var(--muted);">아직 오답 문제가 없습니다.</p>`;
+        return;
+      }
+
+      wrongIndexes.forEach(i => {
+        const q = questions[i];
+        const item = document.createElement("div");
+        item.className = "review-item";
+        const answer = q.type === "mcq" ? `${q.answer + 1}. ${q.options[q.answer]}` : q.answerText;
+        item.innerHTML = `<strong>Q${i + 1}. ${escapeHtml(q.question)}</strong><span>정답: ${escapeHtml(answer)}</span>`;
+        item.addEventListener("click", () => moveTo(i));
+        list.appendChild(item);
+      });
+    }
+
+    function updateNavButtons() {
+      const vis = visibleIndexes();
+      const pos = currentVisiblePosition();
+      $("prevBtn").disabled = state.filter === "wrong" ? pos <= 0 : state.current <= 0;
+      $("nextBtn").disabled = state.filter === "wrong" ? pos >= vis.length - 1 : state.current >= questions.length - 1;
+    }
+
+    function goPrev() {
+      if (state.filter === "wrong") {
+        const vis = visibleIndexes();
+        const pos = currentVisiblePosition();
+        if (pos > 0) moveTo(vis[pos - 1]);
+      } else {
+        moveTo(state.current - 1);
+      }
+    }
+
+    function goNext() {
+      if (state.filter === "wrong") {
+        const vis = visibleIndexes();
+        const pos = currentVisiblePosition();
+        if (pos < vis.length - 1) moveTo(vis[pos + 1]);
+      } else {
+        moveTo(state.current + 1);
+      }
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      if (filter === "wrong") {
+        const wrongIndexes = Object.entries(state.answers)
+          .filter(([_, v]) => v.status === "wrong")
+          .map(([k]) => Number(k))
+          .sort((a,b) => a-b);
+        if (wrongIndexes.length) state.current = wrongIndexes[0];
+        else toast("아직 오답 문제가 없어!");
+      }
+      saveState();
+      render();
+    }
+
+    $("checkBtn").addEventListener("click", checkAnswer);
+    $("showAnswerBtn").addEventListener("click", showAnswer);
+    $("markWrongBtn").addEventListener("click", () => mark("wrong"));
+    $("selfCorrectBtn").addEventListener("click", () => mark("correct"));
+    $("selfWrongBtn").addEventListener("click", () => mark("wrong"));
+    $("prevBtn").addEventListener("click", goPrev);
+    $("nextBtn").addEventListener("click", goNext);
+    $("wrongOnlyBtn").addEventListener("click", () => setFilter("wrong"));
+    $("allBtn").addEventListener("click", () => setFilter("all"));
+    $("reviewWrongBtn").addEventListener("click", () => setFilter("wrong"));
+    $("randomBtn").addEventListener("click", () => moveTo(Math.floor(Math.random() * questions.length)));
+    $("shortInput").addEventListener("input", () => {
+      state.shortTexts[state.current] = $("shortInput").value;
+      saveState();
+    });
+    $("resetBtn").addEventListener("click", () => {
+      if (confirm("풀이 기록과 오답 노트를 모두 초기화할까요?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { current: 0, filter: "all", answers: {}, shortTexts: {}, selected: {} };
+        render();
+        toast("초기화 완료!");
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "Enter") checkAnswer();
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
